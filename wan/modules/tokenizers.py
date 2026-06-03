@@ -2,7 +2,16 @@
 import html
 import string
 
-import ftfy
+try:
+    import ftfy
+except ImportError:
+    class _FtfyFallback:
+        @staticmethod
+        def fix_text(text):
+            return text
+
+    ftfy = _FtfyFallback()
+
 import regex as re
 from transformers import AutoTokenizer
 

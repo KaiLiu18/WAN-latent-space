@@ -1,0 +1,44 @@
+{
+  "region_id": "cn-hangzhou",
+  "workspace_id": "593998",
+  "resource_id": "quota1c8efwq16xi",
+  "display_name": "vgm-wan-dino-ti2v5b-8gpu",
+  "job_type": "PyTorchJob",
+  "priority": 5,
+  "user_command": "bash /mnt/home/code/Wan2.2/scripts/feature_space/run_vgm_dino_pretrain_4gpu.sh",
+  "job_specs": [
+    {
+      "type": "Worker",
+      "image": "ai-hz-acr-registry-vpc.cn-hangzhou.cr.aliyuncs.com/ai_namespace/galbot-damoxing:v9.1",
+      "pod_count": 1,
+      "resource_config": {
+        "cpu": "182",
+        "memory": "1800Gi",
+        "gpu": "8",
+        "shared_memory": "16Gi"
+      }
+    }
+  ],
+  "data_sources": [
+    {
+      "data_source_id": "d-n9qwg1vv2tleyk52lh",
+      "version": "v1",
+      "mount_path": "/mnt/project/world_model/"
+    },
+    {
+      "data_source_id": "d-mm7an5016c2yfod5bs",
+      "version": "v1",
+      "mount_path": "/mnt/home/"
+    }
+  ],
+  "env": {
+    "NCCL_DEBUG": "INFO",
+    "NPROC_PER_NODE": "8",
+    "RUN_ROOT": "/mnt/project/world_model/checkpoints/lda_v2/VGM",
+    "RUN_ID": "wan_ti2v5b_dino_beat_block_front_head_left_49f"
+  },
+  "advanced_config": {
+    "ReleaseResourcePolicy": "pod-exit",
+    "EnableResourcePreCheck": "true"
+  }
+}
